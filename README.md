@@ -1,35 +1,39 @@
-## Binary Classification Experiment: Prediabetes Identification
+## Prediabetes Identification Using Machine Learning 
 
-In addition to the main three-class classification task, I conducted a separate binary classification experiment to investigate how machine learning models perform when identifying prediabetes cases.
+This experiment explores the use of machine learning to identify prediabetes cases in the BRFSS 2015 dataset. One of the main challenges is the highly imbalanced target distribution, where prediabetes represents only a small fraction of the available samples.
 
 ### 1. Objective
 
 The goal of this experiment was to identify individuals with prediabetes (Class 1) by treating them as the positive class.
 
-For this experiment, the original target labels were transformed as follows:
+The original target variable contains three categories:
+
+- ** (2):** Diabetes
+- ** (1):** Prediabetes
+- ** (0):** No Diabetes 
+
+For this experiment, the problem was converted into a binary classification task. Prediabetes was treated as the positive class, while the other two categories were grouped into the negative class.
 
 - **Positive (1):** Prediabetes
 - **Negative (0):** No Diabetes and Diabetes
 
-This binary setup was explored separately from the main three-class classification task.
-
 ### 2. Experimental Approach
 
-I compared two training strategies:
+Two training strategies were compared:
 
 **Baseline Models**
+The models were trained using the original imbalanced training data, without applying any resampling technique.
+
+**Undersampling Models**
+Random undersampling was applied to the training data to create a balanced dataset, with an equal number of positive and negative samples.
+
+The following models were evaluated:
 - CatBoost
 - XGBoost
 - Random Forest
 - Soft Voting Classifier
 
-These models were trained using the original imbalanced training data.
-
-**Undersampling Models**
-
-To address class imbalance, I applied random undersampling to the majority class in the training data, producing a balanced 50:50 training set.
-
-The test set was kept unchanged to preserve the original class distribution and provide a more realistic evaluation.
+The test set retained its original class distribution and was not undersampled. It contained 45,031 negative samples and 926 prediabetes samples.
 
 ### 3. Results
 
